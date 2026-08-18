@@ -1,0 +1,201 @@
+/* MAIN PAGE */
+.rgpg {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+}
+
+
+/* =========================
+   LEFT SIDE
+   ========================= */
+
+.left {
+  width: 50%;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 0;
+  overflow: hidden;
+
+  background-color: white;
+}
+
+
+/* IMAGE CONTAINER */
+
+.image-container {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+
+/* IMAGE */
+
+.village-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+}
+
+
+/* LOGIN LINK */
+
+.login-link {
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  background-color: white;
+}
+
+
+.linkSign {
+  color: #128279;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+
+.linkSign:hover {
+  color: #0E6A62;
+  text-decoration: underline;
+}
+
+
+/* =========================
+   RIGHT SIDE
+   ========================= */
+
+.right {
+  width: 50%;
+  height: 100vh;
+
+  padding: 20px 30px;
+
+  background-color: #dce6f0;
+
+  /* IMPORTANT */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  box-sizing: border-box;
+}
+
+
+/* FORM TITLE */
+
+.fname {
+  display: flex;
+  justify-content: center;
+
+  font-size: 28px;
+  font-weight: 800;
+
+  margin-bottom: 20px;
+}
+
+
+/* LABEL */
+
+label {
+  display: block;
+
+  font-weight: 500;
+  font-size: 15px;
+
+  margin: 5px 0;
+}
+
+
+/* INPUT */
+
+input::placeholder {
+  color: #999999e2;
+  font-size: 12px;
+}
+
+
+/* SAVE BUTTON */
+
+.saveBtn {
+  background-color: #128279;
+  color: white;
+
+  border: none;
+
+  padding: 10px 25px;
+
+  border-radius: 6px;
+}
+
+
+.saveBtn:hover {
+  background-color: #0E6A62;
+}
+
+
+/* =========================
+   RIGHT SIDE SCROLLBAR
+   ========================= */
+
+.right::-webkit-scrollbar {
+  width: 7px;
+}
+
+
+.right::-webkit-scrollbar-track {
+  background: #dce6f0;
+}
+
+
+.right::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 10px;
+}
+
+
+.right::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+.text-danger {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.is-invalid {
+  border: 1px solid #dc3545;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: none;
+}
+.form-field {
+  margin-bottom: 8px;
+}
+
+.validation-message {
+  display: block;
+  min-height: 18px;
+  font-size: 12px;
+  margin-top: 3px;
+}

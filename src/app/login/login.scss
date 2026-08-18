@@ -1,0 +1,78 @@
+.lmain{
+    display: flex;
+     justify-content: center;  
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    background-image: url('/assets/Images/villageshop_large.png');
+     background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 10px;
+  border-radius: 10px;
+}
+.login{ 
+   background-image:#dce6f0;
+    padding: 10px;
+    border-radius: 10px;
+}
+.Lform{
+    padding: 20px 10px;
+
+}
+.link{
+    margin-top:10px;
+    display: flex;
+    justify-content:space-around;
+    
+}
+.linkF,.linklogin {
+  color: #e0e7ec;
+}
+
+
+.captcha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 10px;
+}
+
+.captcha_text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #eef3f7;
+    padding: 5px 5px;
+    border-radius: 8px;
+    width: 140px;
+    justify-content: space-between;
+    
+}
+
+.captcha_text p {
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.captcha_text button {
+    border: 1px solid #333;
+    background: white;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+.captcha input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f2f2f2;
+}
+.loginbtn button  {
+    padding: 10px 25px;
+}

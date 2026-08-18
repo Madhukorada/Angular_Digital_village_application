@@ -1,0 +1,102 @@
+.products-page {
+  padding: 20px;
+  background-color: #f5f7f8;
+  min-height: 100vh;
+}
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.products-header h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.products-header p {
+  margin: 5px 0 0;
+  color: #6b7280;
+}
+
+.add-product-btn {
+  background-color: #128279;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+
+.add-product-btn:hover {
+  background-color: #0e6a62;
+}
+
+.product-card {
+  border: none;
+  border-radius: 10px;
+}
+
+.table th {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+.table td {
+  font-size: 14px;
+}
+
+.product-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.no-image {
+  font-size: 25px;
+  color: #999;
+}
+
+.save-product-btn {
+  background-color: #128279;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+}
+
+.save-product-btn:hover {
+  background-color: #0e6a62;
+}
+
+
+.modal-body .form-select {
+  height: 42px;
+  font-size: 13px;
+  border: 1px solid #d9dfe3;
+}
+
+.modal-body .form-select:focus {
+  border-color: #128279;
+  box-shadow: 0 0 0 0.15rem rgba(18, 130, 121, 0.15);
+}
+.modal-body .input-group-text {
+  background-color: #e5f4f2;
+  border: 1px solid #d9dfe3;
+  color: #128279;
+}
+
+.form-check-input:checked {
+  background-color: #128279;
+  border-color: #128279;
+}
+
+.form-check-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #263238;
+  cursor: pointer;
+}

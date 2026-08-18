@@ -1,0 +1,828 @@
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #0f5c5a;
+  color: white;
+  border-right: 1px solid #e5e5e5;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+
+.sidebar-header {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+
+
+.sidebar-header i {
+  margin-right: 10px;
+  font-size: 23px;
+  color: #f4b942;
+}
+
+
+.sidebar-menu {
+  padding: 20px 12px;
+}
+
+
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 13px 16px;
+  margin-bottom: 7px;
+  border-radius: 8px;
+   color: #dcebea;
+   background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
+.menu-item i {
+  width: 25px;
+  font-size: 17px;
+}
+
+
+.menu-item span {
+  margin-left: 8px;
+}
+
+
+.menu-item:hover {
+   background: rgba(255,255,255,.10);
+  color: white;
+}
+
+
+.menu-item.active {
+  background: #128279;
+  color: #ffffff;
+}
+
+
+
+.menu-item.logout {
+  margin-top: 30px;
+}
+
+
+.menu-item.logout:hover {
+  background: rgba(255,255,255,.10);
+  color: white;
+}
+
+
+.menu-badge {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  background: #dc3545;
+  color: #ffffff;
+  border-radius: 20px;
+  font-size: 11px;
+  padding: 3px 7px;
+  margin-left: 0 !important;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  min-height: 100vh;
+}
+
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.top-header {
+  height: 70px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+
+.top-header h4 {
+  margin: 0;
+  font-weight: 600;
+  color: #212529;
+}
+
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e7f5f3;
+  color: #128279;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.user-info strong {
+  display: block;
+  color: #212529;
+}
+
+
+.welcome-text {
+  display: block;
+  font-size: 12px;
+  color: #888;
+}
+
+
+/* =========================================
+   CONTENT AREA
+========================================= */
+
+.content-area {
+  padding: 30px;
+}
+
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+
+.page-title h2 {
+  margin: 0;
+  font-weight: 600;
+  color: #212529;
+}
+
+
+.page-title p {
+  margin: 5px 0 0;
+  color: #6c757d;
+}
+
+
+/* =========================================
+   STAT CARDS
+========================================= */
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  min-height: 120px;
+}
+
+
+.stat-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  font-size: 23px;
+}
+
+
+.product-icon {
+  background: #e7f5f3;
+  color: #128279;
+}
+
+
+.order-icon {
+  background: #fff4df;
+  color: #e09a00;
+}
+
+
+.sales-icon {
+  background: #e8f7ed;
+  color: #198754;
+}
+
+
+.stat-details span {
+  display: block;
+  color: #777;
+  font-size: 14px;
+}
+
+
+.stat-details h3 {
+  margin: 5px 0 0;
+  font-weight: 700;
+  color: #212529;
+}
+
+
+/* =========================================
+   DASHBOARD CARD
+========================================= */
+
+.dashboard-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+
+.card-header-custom {
+  padding: 18px 20px;
+  border-bottom: 1px solid #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.card-header-custom h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+
+.card-header-custom p {
+  margin: 4px 0 0;
+  color: #888;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.order-table {
+  margin-bottom: 0;
+}
+
+
+.order-table thead th {
+  background: #f8f9fa;
+  border-bottom: 1px solid #eeeeee;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 14px 16px;
+  white-space: nowrap;
+}
+
+
+.order-table tbody td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid #eeeeee;
+}
+
+
+.order-table tbody tr:hover {
+  background: #fafafa;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.status-badge.pending {
+  background: #fff4df;
+  color: #d88b00;
+}
+
+
+.status-badge.delivered {
+  background: #e8f7ed;
+  color: #198754;
+}
+
+
+/* =========================================
+   PRODUCT COUNT
+========================================= */
+
+.product-count {
+  background: #e7f5f3;
+  color: #128279;
+  padding: 5px 9px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   ORDER ITEMS
+========================================= */
+
+.order-items-row {
+  background: #fafafa;
+}
+
+
+.order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 200px;
+}
+
+
+.order-item img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #f8f9fa;
+}
+
+
+.order-item strong {
+  display: block;
+  font-size: 13px;
+}
+
+
+.order-item small {
+  display: block;
+  color: #777;
+  margin-top: 3px;
+}
+
+
+/* =========================================
+   NO ORDERS
+========================================= */
+
+.no-orders {
+  padding: 50px !important;
+  color: #888;
+}
+
+
+.no-orders i {
+  font-size: 40px;
+  color: #adb5bd;
+  margin-bottom: 10px;
+}
+
+
+.no-orders p {
+  margin: 0;
+}
+
+
+
+.products-page {
+  padding: 20px;
+  background-color: #f5f7f8;
+  min-height: 100%;
+}
+
+
+/* =========================================
+   PRODUCTS HEADER
+========================================= */
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.products-header h3 {
+  margin: 0;
+  font-weight: 700;
+  color: #263238;
+}
+
+.products-header p {
+  margin: 5px 0 0;
+  color: #6b7280;
+}
+
+
+/* =========================================
+   ADD PRODUCT BUTTON
+========================================= */
+
+.add-product-btn {
+  background-color: #128279;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.add-product-btn:hover {
+  background-color: #0e6a62;
+}
+
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.product-card {
+  border: none;
+  border-radius: 10px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  white-space: nowrap;
+}
+
+.table td {
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.product-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e5e5e5;
+}
+
+.no-image {
+  font-size: 25px;
+  color: #999;
+}
+
+
+/* =========================================
+   PRODUCT STATUS
+========================================= */
+
+.product-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.product-status.active {
+  background-color: #e7f6ec;
+  color: #198754;
+}
+
+.product-status.inactive {
+  background-color: #f1f1f1;
+  color: #6c757d;
+}
+
+
+/* =========================================
+   PRODUCT ACTIONS
+========================================= */
+
+.product-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.product-actions button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================
+   NO PRODUCTS
+========================================= */
+
+.no-products {
+  padding: 50px 20px;
+  text-align: center;
+  color: #6c757d;
+}
+
+.no-products i {
+  font-size: 45px;
+  margin-bottom: 15px;
+  color: #adb5bd;
+}
+
+.no-products p {
+  margin-bottom: 15px;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal-content {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.modal-header {
+  background-color: #f5f7f8;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #263238;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.modal-body .form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #263238;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+  height: 42px;
+  font-size: 13px;
+  border: 1px solid #d9dfe3;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  border-color: #128279;
+  box-shadow: 0 0 0 0.15rem rgba(18, 130, 121, 0.15);
+}
+
+
+/* =========================================
+   INPUT GROUP
+========================================= */
+
+.modal-body .input-group-text {
+  background-color: #e5f4f2;
+  border: 1px solid #d9dfe3;
+  color: #128279;
+}
+
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.save-product-btn {
+  background-color: #128279;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.save-product-btn:hover {
+  background-color: #0e6a62;
+}
+
+
+/* =========================================
+   SWITCH
+========================================= */
+
+.form-check-input:checked {
+  background-color: #128279;
+  border-color: #128279;
+}
+
+.form-check-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #263238;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.modal-footer {
+  border-top: 1px solid #e5e5e5;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .products-page {
+    padding: 10px;
+  }
+
+  .products-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .add-product-btn {
+    width: 100%;
+  }
+
+  .modal-dialog {
+    margin: 10px;
+  }
+
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+
+  .sidebar {
+    width: 210px;
+  }
+
+  .main-content {
+    margin-left: 210px;
+    width: calc(100% - 210px);
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 70px;
+  }
+
+
+  .sidebar-header {
+    justify-content: center;
+    padding: 0;
+  }
+
+
+  .sidebar-header span {
+    display: none;
+  }
+
+
+  .menu-item {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+
+
+  .menu-item i {
+    width: auto;
+  }
+
+
+  .menu-item span {
+    display: none;
+  }
+
+
+  .menu-badge {
+    right: 3px;
+    top: 4px;
+  }
+
+
+  .main-content {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+  }
+
+
+  .content-area {
+    padding: 15px;
+  }
+
+
+  .top-header {
+    padding: 0 15px;
+  }
+
+
+  .page-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+
+  .order-table {
+    min-width: 1000px;
+  }
+
+}

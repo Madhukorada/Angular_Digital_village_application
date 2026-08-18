@@ -1,0 +1,450 @@
+<div>
+    <div class="rgpg row">
+        <div class="left col-md-6">
+            <div class="image-container">
+
+                <img src="assets/Images/villageshop new.png" alt="village" class="village-image">
+
+            </div>
+            <div class="login-link">
+
+                <p>Already have an account?<a routerLink="/login" class="linkSign"> login</a></p>
+            </div>
+        </div>
+        <div class="right col-md-6">
+            <form [formGroup]="registrationForm">
+                <div class="fname">Registration Form</div>
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <label class="form-label">First Name:</label>
+
+                        <input type="text" class="form-control" placeholder="Enter First Name"
+                            formControlName="FirstName" />
+
+                        <small class="validation-message text-danger">
+
+                            @if (registrationForm.get('FirstName')?.touched) {
+
+                            @if (registrationForm.get('FirstName')?.hasError('required')) {
+                            First name is required.
+                            }
+
+                            @else if (registrationForm.get('FirstName')?.hasError('minlength')) {
+                            First name must contain at least 2 characters.
+                            }
+
+                            @else if (registrationForm.get('FirstName')?.hasError('pattern')) {
+                            First name can contain only letters.
+                            }
+
+                            }
+
+                        </small>
+
+                        <label class="form-label">UserType:</label>
+                        <select name="role" class="form-select" formControlName="Role" (change)="onRoleChange()">
+                            <option value="" disabled selected>Select your Role</option>
+                            <option value="Customer">Customer</option>
+                            <option value="Seller">Seller</option>
+
+                        </select>
+                        <small class="validation-message text-danger">
+                            @if (
+                            registrationForm.get('Role')?.touched &&
+                            registrationForm.get('Role')?.hasError('required')
+                            ) {
+                            Please select a role.
+                            }
+                        </small>
+
+                        <label class="form-label">Mobile:</label>
+
+                        <input type="text" class="form-control" placeholder="Enter Mobile Number"
+                            formControlName="Mobile" />
+                        <small class="validation-message text-danger">
+                            @if (registrationForm.get('Mobile')?.touched) {
+
+                            @if (registrationForm.get('Mobile')?.hasError('required')) {
+
+                            Mobile number is required.
+
+                            }
+
+                            @else if (registrationForm.get('Mobile')?.hasError('pattern')) {
+
+
+                            Enter a valid 10-digit mobile number.
+
+
+                            }
+
+
+                            }
+                        </small>
+                        <label class="form-label">Password:</label>
+
+                        <input type="password" class="form-control" placeholder="Enter Password"
+                            formControlName="Password" [class.is-invalid]="
+                           registrationForm.get('Password')?.touched &&
+                           registrationForm.get('Password')?.invalid " />
+                        <small class="validation-message text-danger">
+
+                            @if (registrationForm.get('Password')?.touched) {
+
+                            @if (registrationForm.get('Password')?.hasError('required')) {
+
+                            Password is required.
+
+                            }
+
+                            @else if (registrationForm.get('Password')?.hasError('minlength')) {
+
+                            Password must contain at least 8 characters.
+
+
+                            }
+
+                            @else if (registrationForm.get('Password')?.hasError('maxlength')) {
+
+
+                            Password cannot exceed 20 characters.
+
+
+                            }
+
+                            @else if (registrationForm.get('Password')?.hasError('pattern')) {
+                            Password must contain uppercase, lowercase, number
+                            and special character.
+
+                            }
+
+                            }
+                        </small>
+
+                        <label class="form-label">Country:</label>
+                        <input type="text" class="form-control" placeholder="Enter Country" formControlName="Country" />
+                         <small class="validation-message text-danger">
+                            @if (
+                            registrationForm.get('Country')?.touched &&
+                            registrationForm.get('Country')?.hasError('required')
+                            ) {
+
+
+                            Please select a Country.
+
+
+                            }
+                        </small>
+                        <label class="form-label">District:</label>
+                        <select name="District" class="form-select" formControlName="District"
+                            (change)="onDistrictChange($event)">
+                            <option value="" disabled selected>Select your District</option>
+                            @for (district of districts; track district.districtId) {
+                            <option [value]="district.districtId">
+                                {{ district.districtName }}
+                            </option>
+                            }
+                        </select>
+                        <small class="validation-message text-danger">
+                            @if (
+                            registrationForm.get('District')?.touched &&
+                            registrationForm.get('District')?.hasError('required')
+                            ) {
+
+
+                            Please select a district.
+
+
+                            }
+                        </small>
+
+                        <label class="form-label">Pincode:</label>
+
+                        <input type="text" class="form-control" placeholder="Enter your Pincode"
+                            formControlName="Pincode" />
+                        <small class="validation-message text-danger">
+                            @if (registrationForm.get('Pincode')?.touched) {
+
+                            @if (registrationForm.get('Pincode')?.hasError('required')) {
+
+
+                            Pincode is required.
+
+
+                            }
+
+                            @else if (registrationForm.get('Pincode')?.hasError('pattern')) {
+
+
+                            Enter a valid 6-digit pincode.
+
+
+                            }
+
+                            }
+                        </small>
+                        @if (registrationForm.get('Role')?.value === 'Seller') {
+                        <label class="form-label">Village Name:</label>
+
+                        <input type="text" class="form-control" placeholder="Enter your village name"
+                            formControlName="VillageName" />
+                        <small class="validation-message text-danger">
+                            @if (
+                            registrationForm.get('VillageName')?.touched &&
+                            registrationForm.get('VillageName')?.hasError('required')
+                            ) {
+
+
+                            Village name is required.
+
+
+                            }
+                        </small>
+                        <label class="form-label">ShopName:</label>
+                        <input type="text" class="form-control" placeholder="Enter ShopName"
+                            formControlName="ShopName" />
+                        <small class="validation-message text-danger">
+                            @if (registrationForm.get('ShopName')?.touched) {
+                            @if (registrationForm.get('ShopName')?.hasError('required')) {
+
+                            Shop name is required.
+
+                            }
+
+                            }
+                        </small>
+
+                        }
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name:</label>
+
+                        <input type="text" class="form-control" placeholder="Enter Last Name"
+                            formControlName="LastName" />
+                        <small class="validation-message text-danger">
+                            @if (registrationForm.get('LastName')?.touched) {
+
+                            @if (registrationForm.get('LastName')?.hasError('required')) {
+
+
+                            Last name is required.
+
+
+                            }
+
+                            @else if (registrationForm.get('LastName')?.hasError('minlength')) {
+
+
+                            Last name must contain at least 2 characters.
+
+
+                            }
+
+                            @else if (registrationForm.get('LastName')?.hasError('pattern')) {
+
+
+                            Last name can contain only letters.
+
+
+                            }
+
+                            }
+                            </small>
+                            <label class="form-label">Gender:</label>
+
+                            <select class="form-select" formControlName="Gender">
+                                <option value="" disabled>Select your gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+<small class="validation-message text-danger">
+                            @if (
+                            registrationForm.get('Gender')?.touched &&
+                            registrationForm.get('Gender')?.hasError('required')
+                            ) {
+
+                            
+                                Please select your gender.
+                            
+                            }
+                            </small>
+                            <label class="form-label">Email:</label>
+
+                            <input type="email" class="form-control" placeholder="Enter your Email"
+                                formControlName="Email" />
+<small class="validation-message text-danger">
+                            @if (registrationForm.get('Email')?.touched) {
+
+                            @if (registrationForm.get('Email')?.hasError('required')) {
+
+                            
+                                Email is required.
+                            
+
+                            }
+
+                            @else if (registrationForm.get('Email')?.hasError('email')) {
+
+                           
+                                Please enter a valid email address.
+                            
+
+                            }
+
+                            }
+                            </small>
+                            <label class="form-label">Confirm Password:</label>
+
+                            <input type="password" class="form-control" placeholder="Confirm Password"
+                                formControlName="ConfirmPassword" [class.is-invalid]="
+        registrationForm.get('ConfirmPassword')?.touched &&
+        (
+            registrationForm.get('ConfirmPassword')?.invalid ||
+            registrationForm.hasError('passwordMismatch')
+        )
+    " />
+    <small class="validation-message text-danger">
+
+                            @if (registrationForm.get('ConfirmPassword')?.touched) {
+
+                            @if (registrationForm.get('ConfirmPassword')?.hasError('required')) {
+
+                         
+                                Confirm Password is required.
+                            
+
+                            }
+
+                            @else if (registrationForm.hasError('passwordMismatch')) {
+
+                            
+                                Password and Confirm Password do not match.
+                            
+
+                            }
+
+                            }
+                            </small>
+                            <label class="form-label">State:</label>
+                            <select name="State" class="form-select" formControlName="State"
+                                (change)="onStateChange($event)">
+                                <option value="" disabled selected>Select your State</option>
+                                @for (state of states; track state.stateId) {
+                                <option [value]="state.stateId">
+                                    {{ state.stateName }}
+                                </option>
+                                }
+                            </select>
+                            <small class="validation-message text-danger">
+                            @if (
+                            registrationForm.get('State')?.touched &&
+                            registrationForm.get('State')?.hasError('required')
+                            ) {
+
+                            
+                                Please select a state.
+                            
+
+                            }
+                            </small>
+                            <label class="form-label">Subdistrict:</label>
+                            <select name="gender" class="form-select" formControlName="Subdistrict">
+                                <option value="" disabled selected>Select your Subdistrict</option>
+                                @for (subDistrict of subDistricts; track subDistrict.subDistrictId) {
+                                <option [value]="subDistrict.subDistrictId">
+                                    {{subDistrict.subDistrictName}}
+                                </option>
+                                }
+                            </select>
+                            <small class="validation-message text-danger">
+                            @if (
+                            registrationForm.get('Subdistrict')?.touched &&
+                            registrationForm.get('Subdistrict')?.hasError('required')
+                            ) {
+
+                         
+                                Please select a subdistrict.
+                            
+
+                            }
+                            </small>
+                            <label class="form-label">Address:</label>
+
+                            <input type="text" class="form-control" placeholder="Enter your Address"
+                                formControlName="Address" />
+<small class="validation-message text-danger">
+                            @if (registrationForm.get('Address')?.touched) {
+
+                            @if (registrationForm.get('Address')?.hasError('required')) {
+
+                            
+                                Address is required.
+                            
+
+                            }
+
+                            @else if (registrationForm.get('Address')?.hasError('minlength')) {
+
+                           
+                                Address must contain at least 5 characters.
+                        
+
+                            }
+
+                            }
+                            </small>
+                            @if (registrationForm.get('Role')?.value === 'Seller') {
+
+                            <label class="form-label">ShopImage:</label>
+                            <input type="file" class="form-control" placeholder="select the shop image" accept="image/*"
+                                (change)="onShopImageSelected($event)" formControlName="ShopImage" />
+                                <small class="validation-message text-danger">
+                            @if (
+                            registrationForm.get('ShopImage')?.touched &&
+                            registrationForm.get('ShopImage')?.hasError('required')
+                            ) {
+
+                            
+                                Shop image is required.
+                            
+
+                            }
+                            </small>
+
+                            <label class="form-label">ShopGovtRegistrationNo:</label>
+                            <input type="text" class="form-control" placeholder="Enter ShopGovtRegistrationNo"
+                                formControlName="ShopGovtRegistrationId" />
+                                <small class="validation-message text-danger">
+                            @if (registrationForm.get('ShopGovtRegistrationId')?.touched) {
+
+                            @if (
+                            registrationForm
+                            .get('ShopGovtRegistrationId')
+                            ?.hasError('required')
+                            ) {
+
+                            
+                                Government registration number is required.
+                            
+
+                            }
+
+                            }
+                            </small>
+
+                            }
+
+
+
+
+                    </div>
+                </div>
+                <div>
+                    <button type="submit" class="btn saveBtn mt-3" (click)="onSubmit()">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
