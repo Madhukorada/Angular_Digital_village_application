@@ -6,6 +6,9 @@ import { authGuard } from './guards/auth-guard';
 import { Prodcuts } from './prodcuts/prodcuts';
 import { Customerdashboard } from './customerdashboard/customerdashboard';
 import { Sellerdashboard } from './sellerdashboard/sellerdashboard';
+import { ErrorComponent } from './error-component/error-component';
+
+
 
 export const routes: Routes = [
     {path:'',component:Login},
@@ -15,4 +18,5 @@ export const routes: Routes = [
     {path:'products',component:Prodcuts,canActivate: [authGuard]},
     {path:'customer',component:Customerdashboard,canActivate: [authGuard]},
     {path:'seller',component:Sellerdashboard,canActivate: [authGuard]},
+    {path:'error',component:ErrorComponent}
 ];

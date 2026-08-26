@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Loginservice } from '../services/loginservice';
@@ -12,7 +12,8 @@ import { Loginservice } from '../services/loginservice';
 export class Login {
   captchaText: string = '';
   loginForm!: FormGroup;
-  constructor(private fb: FormBuilder, private logservice: Loginservice, private router: Router) {
+  loginError: string = '';
+  constructor(private fb: FormBuilder, private logservice: Loginservice, private router: Router, private cdr: ChangeDetectorRef) {
     this.loginForm = this.fb.group({
       UserName: ['', Validators.required],
       Password: ['', Validators.required],
@@ -21,7 +22,10 @@ export class Login {
   }
   ngOnInit() {
     this.captchaText = this.generateCaptcha();
+
+
   }
+
 
   refreshCaptcha() {
     this.captchaText = this.generateCaptcha();
@@ -39,6 +43,8 @@ export class Login {
     return captcha;
   }
   login() {
+
+    this.loginError = '';
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
@@ -79,13 +85,20 @@ export class Login {
 
           this.loginForm.reset();
         },
-        error: (err) => {
-          console.error('Login error:', err);
-          alert('Login failed');
+        error: (error) => {
+          console.log('🔥 LOGIN COMPONENT ERROR');
+          console.log('Status:', error.status);
+
+          if (error.status === 401) {
+            this.loginError = 'Invalid username or password.';
+            console.log('loginError:', this.loginError);
+            this.cdr.detectChanges();
+          }
         }
       });
 
-    } else {
+    }
+    else {
       alert('Invalid CAPTCHA');
     }
   }

@@ -1,7 +1,16 @@
 <div class="lmain">
+   
     <div class="login">
-        <h2 class="pt-2">Login</h2>
-        <div class="Lform" [formGroup]="loginForm">
+         <div class="loginerror">
+        @if (loginError) {
+  <div class="alert alert-danger">
+    {{loginError}}
+  </div>
+}
+    </div>
+        <h2 class="mt-2">Login</h2>
+        
+        <form class="Lform" [formGroup]="loginForm" (ngSubmit)="login()">
             <input type="email" placeholder="Email" class="form-control" formControlName="UserName">
             <input type="password" placeholder="Password" class="form-control mt-3" formControlName="Password">
             <div class="captcha pt-3">
@@ -13,15 +22,16 @@
             </div>
 
             <div class="link mt-3">
+                
                 <a href="#" class="linkF" data-toggle="modal" data-target="#exampleModal">ForgotPassword</a>
                 <a routerLink="/Signin" class="linklogin">Sign in</a>
             </div>
 
             <div class="loginbtn">
-                <button type="button" class="btn btn-primary mt-4" [disabled]="loginForm.invalid" (click)="login()">Login</button>
+                <button type="submit" class="btn btn-primary mt-4" [disabled]="loginForm.invalid">Login</button>
             </div>
 
-        </div>
+        </form>
     </div>
    
     
